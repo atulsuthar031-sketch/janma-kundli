@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>જન્મ કુંડળી બનાવો</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #fff8ee;
+      color: #222;
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 15px;
+    }
+    .box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #b45309;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    button {
+      background: #d97706;
+      color: white;
+      border: none;
+      margin-top: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      display: none;
+    }
+    svg {
+      width: 100%;
+      max-width: 340px;
+      display: block;
+      margin: 15px auto;
+      background: #fffbeb;
+      border: 2px solid #b45309;
+    }
+    text {
+      font-size: 12px;
+      fill: #111;
+      text-anchor: middle;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>જન્મ કુંડળી (Janma Kundli)</h2>
+  
+  <label>નામ:</label>
+  <input type="text" id="name" placeholder="તમારું નામ લખો">
+
+  <label>જન્મ તારીખ:</label>
+  <input type="date" id="dob" required>
+
+  <label>જન્મ સમય:</label>
+  <input type="time" id="tob" required>
+
+  <label>જન્મ સ્થળ:</label>
+  <select id="place">
+    <option value="23.24">ભુજ / કચ્છ (Bhuj)</option>
+    <option value="23.02">અમદાવાદ (Ahmedabad)</option>
+    <option value="22.30">વડોદરા (Vadodara)</option>
+    <option value="21.17">સુરત (Surat)</option>
+    <option value="22.30">રાજકોટ (Rajkot)</option>
+    <option value="19.07">મુંબઈ (Mumbai)</option>
+    <option value="28.61">દિલ્હી (Delhi)</option>
+  </select>
+
+  <button onclick="generateKundli()">કુંડળી બનાવો</button>
+
+  <div id="result">
+    <h3 id="userTitle" style="text-align:center;"></h3>
+    <p id="lagnaInfo" style="text-align:center; color:#b45309; font-weight:bold;"></p>
+
+    <svg viewBox="0 0 300 300">
+      <rect x="0" y="0" width="300" height="300" fill="none" stroke="#b45309" stroke-width="2"/>
+      <line x1="0" y1="0" x2="300" y2="300" stroke="#b45309" stroke-width="2"/>
+      <line x1="300" y1="0" x2="0" y2="300" stroke="#b45309" stroke-width="2"/>
+      <polygon points="150,0 300,150 150,300 0,150" fill="none" stroke="#b45309" stroke-width="2"/>
+
+      <text id="h1" x="150" y="75"></text>
+      <text id="h2" x="75" y="35"></text>
+      <text id="h3" x="35" y="75"></text>
+      <text id="h4" x="75" y="155"></text>
+      <text id="h5" x="35" y="230"></text>
+      <text id="h6" x="75" y="275"></text>
+      <text id="h7" x="150" y="230"></text>
+      <text id="h8" x="225" y="275"></text>
+      <text id="h9" x="265" y="230"></text>
+      <text id="h10" x="225" y="155"></text>
+      <text id="h11" x="265" y="75"></text>
+      <text id="h12" x="225" y="35"></text>
+    </svg>
+  </div>
+</div>
+
+<script>
+  const rashis = [
+    "મેષ (1)", "વૃષભ (2)", "મિથુન (3)", "કર્ક (4)",
+    "સિંહ (5)", "કન્યા (6)", "તુલા (7)", "વૃશ્ચિક (8)",
+    "ધનુ (9)", "મકર (10)", "કુંભ (11)", "મીન (12)"
+  ];
+
+  function generateKundli() {
+    const name = document.getElementById("name").value || "જાતક";
+    const dob = document.getElementById("dob").value;
+    const tob = document.getElementById("tob").value;
+    const lat = parseFloat(document.getElementById("place").value);
+
+    if (!dob || !tob) {
+      alert("કૃપા કરીને જન્મ તારીખ અને સમય નાખો.");
+      return;
+    }
+
+    const dateObj = new Date(dob + "T" + tob);
+    const dayOfYear = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
+    const hours = dateObj.getHours() + dateObj.getMinutes() / 60;
+
+    let lagnaIndex = Math.floor(((dayOfYear / 30.4) + (hours / 2) + (lat / 15)) % 12);
+
+    document.getElementById("userTitle").innerText = name + " ની જન્મ કુંડળી";
+    document.getElementById("lagnaInfo").innerText = "લગ્ન રાશિ: " + rashis[lagnaIndex];
+
+    for (let i = 1; i <= 12; i++) {
+      let rashiNum = ((lagnaIndex + i - 1) % 12) + 1;
+      document.getElementById("h" + i).textContent = rashiNum;
+    }
+
+    document.getElementById("result").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
