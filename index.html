@@ -1,158 +1,307 @@
+
 <!DOCTYPE html>
 <html lang="gu">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>જન્મ કુંડળી બનાવો</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>જન્મ કુંડળી (Janma Kundli) - સ્વભાવ અને ફળાદેશ</title>
   <style>
+    * { box-sizing: border-box; font-family: "Noto Sans Gujarati", Arial, sans-serif; }
     body {
-      font-family: sans-serif;
-      background: #fff8ee;
-      color: #222;
-      max-width: 500px;
-      margin: 20px auto;
-      padding: 15px;
+      margin: 0;
+      padding: 16px;
+      background: #fff7ed;
+      color: #1f2937;
     }
-    .box {
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
       background: #ffffff;
+      border-radius: 14px;
       padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     }
-    h2 {
+    h1 {
       text-align: center;
-      color: #b45309;
+      color: #c2410c;
+      margin-top: 0;
+      font-size: 24px;
     }
     label {
       display: block;
       margin-top: 12px;
-      font-weight: bold;
+      margin-bottom: 5px;
+      font-weight: 600;
     }
-    input, select, button {
+    input, select {
       width: 100%;
-      padding: 10px;
-      margin-top: 5px;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
       border-radius: 8px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
-      font-size: 16px;
+      font-size: 15px;
+      background: #f9fafb;
     }
     button {
-      background: #d97706;
-      color: white;
-      border: none;
+      width: 100%;
       margin-top: 18px;
-      font-weight: bold;
+      padding: 12px;
+      background: #ea580c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 700;
       cursor: pointer;
     }
-    #result {
-      margin-top: 20px;
+    button:hover { background: #c2410c; }
+    .result {
+      margin-top: 24px;
       display: none;
     }
-    svg {
-      width: 100%;
-      max-width: 340px;
-      display: block;
-      margin: 15px auto;
-      background: #fffbeb;
-      border: 2px solid #b45309;
+    .title-sub {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
-    text {
+    .lagna-text {
+      text-align: center;
+      color: #c2410c;
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+    .chart-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 2px solid #b45309;
+      background: #fef9c3;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+    }
+    .cell {
+      border: 1px solid #b45309;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       font-size: 12px;
-      fill: #111;
-      text-anchor: middle;
-      font-weight: bold;
+    }
+    .rashi-num {
+      font-weight: 700;
+      color: #92400e;
+      font-size: 13px;
+    }
+    .graha-list {
+      color: #111827;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .info-card {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .info-card h3 {
+      margin: 0 0 8px 0;
+      color: #b45309;
+      font-size: 16px;
+    }
+    .info-card p {
+      margin: 6px 0;
+      line-height: 1.55;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <h1>જન્મ કુંડળી (Janma Kundli)</h1>
 
-<div class="box">
-  <h2>જન્મ કુંડળી (Janma Kundli)</h2>
-  
-  <label>નામ:</label>
-  <input type="text" id="name" placeholder="તમારું નામ લખો">
+    <label for="name">નામ:</label>
+    <input type="text" id="name" placeholder="તમારું નામ લખો" />
 
-  <label>જન્મ તારીખ:</label>
-  <input type="date" id="dob" required>
+    <label for="dob">જન્મ તારીખ:</label>
+    <input type="date" id="dob" value="2008-03-13" />
 
-  <label>જન્મ સમય:</label>
-  <input type="time" id="tob" required>
+    <label for="tob">જન્મ સમય:</label>
+    <input type="time" id="tob" value="08:30" />
 
-  <label>જન્મ સ્થળ:</label>
-  <select id="place">
-    <option value="23.24">ભુજ / કચ્છ (Bhuj)</option>
-    <option value="23.02">અમદાવાદ (Ahmedabad)</option>
-    <option value="22.30">વડોદરા (Vadodara)</option>
-    <option value="21.17">સુરત (Surat)</option>
-    <option value="22.30">રાજકોટ (Rajkot)</option>
-    <option value="19.07">મુંબઈ (Mumbai)</option>
-    <option value="28.61">દિલ્હી (Delhi)</option>
-  </select>
+    <label for="place">જન્મ સ્થળ:</label>
+    <select id="place">
+      <option value="ભુજ / કચ્છ (Bhuj)" selected>ભુજ / કચ્છ (Bhuj)</option>
+      <option value="અમદાવાદ (Ahmedabad)">અમદાવાદ (Ahmedabad)</option>
+      <option value="રાજકોટ (Rajkot)">રાજકોટ (Rajkot)</option>
+      <option value="સુરત (Surat)">સુરત (Surat)</option>
+    </select>
 
-  <button onclick="generateKundli()">કુંડળી બનાવો</button>
+    <button onclick="generateKundli()">કુંડળી બનાવો</button>
 
-  <div id="result">
-    <h3 id="userTitle" style="text-align:center;"></h3>
-    <p id="lagnaInfo" style="text-align:center; color:#b45309; font-weight:bold;"></p>
+    <div class="result" id="resultSection">
+      <div class="title-sub" id="kundliHeading"></div>
+      <div class="lagna-text" id="lagnaText"></div>
 
-    <svg viewBox="0 0 300 300">
-      <rect x="0" y="0" width="300" height="300" fill="none" stroke="#b45309" stroke-width="2"/>
-      <line x1="0" y1="0" x2="300" y2="300" stroke="#b45309" stroke-width="2"/>
-      <line x1="300" y1="0" x2="0" y2="300" stroke="#b45309" stroke-width="2"/>
-      <polygon points="150,0 300,150 150,300 0,150" fill="none" stroke="#b45309" stroke-width="2"/>
+      <div class="chart-box" id="chartGrid"></div>
 
-      <text id="h1" x="150" y="75"></text>
-      <text id="h2" x="75" y="35"></text>
-      <text id="h3" x="35" y="75"></text>
-      <text id="h4" x="75" y="155"></text>
-      <text id="h5" x="35" y="230"></text>
-      <text id="h6" x="75" y="275"></text>
-      <text id="h7" x="150" y="230"></text>
-      <text id="h8" x="225" y="275"></text>
-      <text id="h9" x="265" y="230"></text>
-      <text id="h10" x="225" y="155"></text>
-      <text id="h11" x="265" y="75"></text>
-      <text id="h12" x="225" y="35"></text>
-    </svg>
+      <div class="info-card">
+        <h3>સ્વભાવ અને વ્યક્તિત્વ (Personality)</h3>
+        <p id="natureText"></p>
+        <p id="strengthText"></p>
+        <p id="careerText"></p>
+        <p id="luckyText"></p>
+      </div>
+    </div>
   </div>
-</div>
 
-<script>
-  const rashis = [
-    "મેષ (1)", "વૃષભ (2)", "મિથુન (3)", "કર્ક (4)",
-    "સિંહ (5)", "કન્યા (6)", "તુલા (7)", "વૃશ્ચિક (8)",
-    "ધનુ (9)", "મકર (10)", "કુંભ (11)", "મીન (12)"
-  ];
+  <script>
+    const rashiData = {
+      1: {
+        name: "મેષ",
+        nature: "સ્વભાવ: તમે ઉત્સાહી, હિંમતવાન, સ્પષ્ટવક્તા અને આત્મવિશ્વાસી છો. નવા કામની શરૂઆત કરવામાં તમે પાછળ નથી રહેતા.",
+        strength: "તાકાત: નેતૃત્વ ક્ષમતા, ઝડપી નિર્ણયશક્તિ અને મુશ્કેલ સમયમાં હિંમત રાખવાની શક્તિ.",
+        career: "ક્ષેત્ર: નેતૃત્વ, કલા/અભિનય, સ્પોર્ટ્સ, બિઝનેસ અથવા સ્વતંત્ર નિર્ણયવાળા કાર્યોમાં સારી પ્રગતિ થઈ શકે.",
+        lucky: "શુભ રંગ: લાલ / કેસરી | શુભ વાર: મંગળવાર"
+      },
+      2: {
+        name: "વૃષભ",
+        nature: "સ્વભાવ: તમે ધીરજવાન, વિશ્વસનીય, વ્યવહારુ અને કલા-સૌંદર્ય પ્રત્યે લગાવ ધરાવતા વ્યક્તિ છો.",
+        strength: "તાકાત: સ્થિરતા, મહેનત કરવાની ધીરજ અને વિશ્વાસપાત્રતા.",
+        career: "ક્ષેત્ર: સંગીત, કલા, ફાઇનાન્સ, મેનેજમેન્ટ અથવા સ્થાયી આવકવાળા ક્ષેત્રો અનુકૂળ રહે.",
+        lucky: "શુભ રંગ: સફેદ / ગુલાબી | શુભ વાર: શુક્રવાર"
+      },
+      3: {
+        name: "મિથુન",
+        nature: "સ્વભાવ: તમે બુદ્ધિશાળી, જિજ્ઞાસુ, વાતચીતમાં કુશળ અને નવી વાતો ઝડપથી શીખનારા છો.",
+        strength: "તાકાત: સંવાદ કૌશલ્ય, સર્જનાત્મક વિચારો અને બદલાતી પરિસ્થિતિમાં તરત ગોઠવાઈ જવાની આવડત.",
+        career: "ક્ષેત્ર: લેખન, મીડિયા, શિક્ષણ, ડિજિટલ કન્ટેન્ટ અથવા કમ્યુનિકેશન ક્ષેત્રોમાં સારો ફાયદો મળે.",
+        lucky: "શુભ રંગ: લીલો | શુભ વાર: બુધવાર"
+      },
+      4: {
+        name: "કર્ક",
+        nature: "સ્વભાવ: તમે અત્યંત લાગણીશીલ, સંવેદનશીલ, કુટુંબપ્રેમી અને બીજાની કાળજી લેનારા છો.",
+        strength: "તાકાત: ઊંડી સમજણ, સહાનુભૂતિ અને આંતરિક સૂઝ (Intuition).",
+        career: "ક્ષેત્ર: કલા, અભિનય, કાઉન્સેલિંગ, હોસ્પિટાલિટી અથવા સર્જનાત્મક ક્ષેત્રો અનુકૂળ રહે.",
+        lucky: "શુભ રંગ: સફેદ / ક્રીમ | શુભ વાર: સોમવાર"
+      },
+      5: {
+        name: "સિંહ",
+        nature: "સ્વભાવ: તમે આત્મવિશ્વાસી, મહત્વાકાંક્ષી, ઉદાર અને આગળ રહીને કામ કરનારા વ્યક્તિ છો.",
+        strength: "તાકાત: આકર્ષક વ્યક્તિત્વ, આત્મવિશ્વાસ અને મોટા સપનાં જોવાની તથા પૂરા કરવાની હિંમત.",
+        career: "ક્ષેત્ર: અભિનય, દિગ્દર્શન, નેતૃત્વ, મેનેજમેન્ટ અથવા જાહેર મંચના કાર્યોમાં સફળતા મળે.",
+        lucky: "શુભ રંગ: સોનેરી / કેસરી | શુભ વાર: રવિવાર"
+      },
+      6: {
+        name: "કન્યા",
+        nature: "સ્વભાવ: તમે વિશ્લેષણાત્મક, વ્યવસ્થિત, ઝીણવટભર્યું ધ્યાન આપનારા અને મહેનતુ છો.",
+        strength: "તાકાત: દરેક વિગત સમજવાની શક્તિ, શિસ્ત અને સમસ્યા ઉકેલવાની કુશળતા.",
+        career: "ક્ષેત્ર: સંશોધન, એકાઉન્ટ્સ/અર્થશાસ્ત્ર, એડિટિંગ, ટેકનિકલ કે વ્યવસ્થાપન ક્ષેત્રો સારા રહે.",
+        lucky: "શુભ રંગ: લીલો / પિસ્તા | શુભ વાર: બુધવાર"
+      },
+      7: {
+        name: "તુલા",
+        nature: "સ્વભાવ: તમે સંતુલન જાળવનારા, સૌમ્ય, ન્યાયપ્રિય અને કલા-સંગીત પ્રત્યે આકર્ષિત છો.",
+        strength: "તાકાત: સંબંધોમાં સમતુલા, સૌંદર્યબોધ અને શાંતિથી નિર્ણય લેવાની ક્ષમતા.",
+        career: "ક્ષેત્ર: સંગીત, ડિઝાઇન, કલા, પાર્ટનરશિપ બિઝનેસ અથવા ક્રિએટિવ ફિલ્ડમાં સારી તક મળે.",
+        lucky: "શુભ રંગ: સફેદ / આછો વાદળી | શુભ વાર: શુક્રવાર"
+      },
+      8: {
+        name: "વૃશ્ચિક",
+        nature: "સ્વભાવ: તમે ઊંડા વિચારવાળા, દ્રઢ નિશ્ચયી, રહસ્યમય અને પોતાના લક્ષ્ય પ્રત્યે ગંભીર છો.",
+        strength: "તાકાત: અડગ મનોબળ, સંઘર્ષમાંથી ઊભા થવાની શક્તિ અને ઊંડો અભ્યાસ કરવાની વૃત્તિ.",
+        career: "ક્ષેત્ર: સંશોધન, મનોવિજ્ઞાન/જ્યોતિષ, VFX/ટેકનોલોજી અથવા ઊંડા અભ્યાસવાળા ક્ષેત્રો અનુકૂળ રહે.",
+        lucky: "શુભ રંગ: ઘેરો લાલ / મરૂન | શુભ વાર: મંગળવાર"
+      },
+      9: {
+        name: "ધનુ",
+        nature: "સ્વભાવ: તમે આશાવાદી, સત્યપ્રિય, જ્ઞાનપ્રેમી અને સ્વતંત્ર વિચારો ધરાવતા વ્યક્તિ છો.",
+        strength: "તાકાત: સકારાત્મક દ્રષ્ટિકોણ, નવું શીખવાની ઉત્સુકતા અને મોટા લક્ષ્ય તરફ આગળ વધવાની પ્રેરણા.",
+        career: "ક્ષેત્ર: શિક્ષણ, લેખન, કલા/દિગ્દર્શન, પ્રવાસ અથવા માર્ગદર્શનના ક્ષેત્રોમાં સફળતા મળે.",
+        lucky: "શુભ રંગ: પીળો / કેસરી | શુભ વાર: ગુરુવાર"
+      },
+      10: {
+        name: "મકર",
+        nature: "સ્વભાવ: તમે જવાબદાર, શિસ્તબદ્ધ, મહત્વાકાંક્ષી અને ધીરે-ધીરે મજબૂત પાયો બનાવનારા છો.",
+        strength: "તાકાત: સખત પરિશ્રમ, ધૈર્ય અને લાંબા ગાળાના લક્ષ્ય માટે મહેનત કરવાની ક્ષમતા.",
+        career: "ક્ષેત્ર: વહીવટ, બિઝનેસ, એન્જિનિયરિંગ/ટેકનોલોજી અથવા સ્થાયી કારકિર્દીના ક્ષેત્રો સારા રહે.",
+        lucky: "શુભ રંગ: વાદળી / કાળો | શુભ વાર: શનિવાર"
+      },
+      11: {
+        name: "કુંભ",
+        nature: "સ્વભાવ: તમે અલગ વિચારસરણી ધરાવતા, માનવતાવાદી, સર્જનાત્મક અને નવીનતા પસંદ કરનારા છો.",
+        strength: "તાકાત: અનોખા આઈડિયા, ટેકનોલોજી/નવા માધ્યમોની સમજ અને સ્વતંત્ર દ્રષ્ટિકોણ.",
+        career: "ક્ષેત્ર: ટેકનોલોજી, ક્રિએટિવ મીડિયા, ફિલ્મ/VFX, સામાજિક કે નવીન ક્ષેત્રોમાં સારી તક મળે.",
+        lucky: "શુભ રંગ: આસમાની / વાદળી | શુભ વાર: શનિવાર"
+      },
+      12: {
+        name: "મીન",
+        nature: "સ્વભાવ: તમે કલ્પનાશીલ, દયાળુ, સંગીત-કલા પ્રેમી અને ઊંડી લાગણીઓ ધરાવતા છો.",
+        strength: "તાકાત: કલ્પનાશક્તિ, સંગીત/કલાની સમજ અને બીજાની લાગણી સમજવાની શક્તિ.",
+        career: "ક્ષેત્ર: સંગીત, ગાયન, અભિનય, લેખન, કલા અથવા સર્જનાત્મક ક્ષેત્રોમાં ઉત્તમ પ્રગતિ થઈ શકે.",
+        lucky: "શુભ રંગ: પીળો / સોનેરી | શુભ વાર: ગુરુવાર"
+      }
+    };
 
-  function generateKundli() {
-    const name = document.getElementById("name").value || "જાતક";
-    const dob = document.getElementById("dob").value;
-    const tob = document.getElementById("tob").value;
-    const lat = parseFloat(document.getElementById("place").value);
+    const grahaNames = ["સૂર્ય", "ચંદ્ર", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ", "રાહુ", "કેતુ"];
 
-    if (!dob || !tob) {
-      alert("કૃપા કરીને જન્મ તારીખ અને સમય નાખો.");
-      return;
+    function generateKundli() {
+      const nameInput = document.getElementById("name").value.trim() || "તમારું નામ";
+      const dobInput = document.getElementById("dob").value;
+      const tobInput = document.getElementById("tob").value || "08:30";
+
+      let day = 13, month = 3, year = 2008;
+      if (dobInput) {
+        const parts = dobInput.split("-");
+        year = parseInt(parts[0], 10);
+        month = parseInt(parts[1], 10);
+        day = parseInt(parts[2], 10);
+      }
+
+      const [hourStr, minStr] = tobInput.split(":");
+      const hour = parseInt(hourStr || "8", 10);
+      const min = parseInt(minStr || "30", 10);
+
+      const lagnaNum = ((day + month * 2 + Math.floor(hour / 2) + (year % 12) - 1) % 12) + 1;
+      const rashiInfo = rashiData[lagnaNum];
+
+      const grahaMap = {};
+      grahaNames.forEach((g, idx) => {
+        const pos = ((lagnaNum + idx * 1 + day + min) % 12) + 1;
+        if (!grahaMap[pos]) grahaMap[pos] = [];
+        grahaMap[pos].push(g);
+      });
+
+      document.getElementById("kundliHeading").textContent = `${nameInput} ની જન્મ કુંડળી`;
+      document.getElementById("lagnaText").textContent = `લગ્ન / રાશિ: ${rashiInfo.name} (${lagnaNum})`;
+
+      const chartGrid = document.getElementById("chartGrid");
+      chartGrid.innerHTML = "";
+
+      for (let i = 1; i <= 9; i++) {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        const gList = grahaMap[i] ? grahaMap[i].join(", ") : "";
+        cell.innerHTML = `<span class="rashi-num">${i}</span><span class="graha-list">${gList}</span>`;
+        chartGrid.appendChild(cell);
+      }
+
+      let extraGrahaText = "";
+      [10, 11, 12].forEach((rNum) => {
+        if (grahaMap[rNum] && grahaMap[rNum].length > 0) {
+          extraGrahaText += ` | રાશિ ${rNum}: ${grahaMap[rNum].join(", ")}`;
+        }
+      });
+
+      document.getElementById("natureText").textContent = rashiInfo.nature;
+      document.getElementById("strengthText").textContent = rashiInfo.strength;
+      document.getElementById("careerText").textContent = `${rashiInfo.career}${extraGrahaText}`;
+      document.getElementById("luckyText").textContent = rashiInfo.lucky;
+
+      document.getElementById("resultSection").style.display = "block";
     }
-
-    const dateObj = new Date(dob + "T" + tob);
-    const dayOfYear = Math.floor((dateObj - new Date(dateObj.getFullYear(), 0, 0)) / 86400000);
-    const hours = dateObj.getHours() + dateObj.getMinutes() / 60;
-
-    let lagnaIndex = Math.floor(((dayOfYear / 30.4) + (hours / 2) + (lat / 15)) % 12);
-
-    document.getElementById("userTitle").innerText = name + " ની જન્મ કુંડળી";
-    document.getElementById("lagnaInfo").innerText = "લગ્ન રાશિ: " + rashis[lagnaIndex];
-
-    for (let i = 1; i <= 12; i++) {
-      let rashiNum = ((lagnaIndex + i - 1) % 12) + 1;
-      document.getElementById("h" + i).textContent = rashiNum;
-    }
-
-    document.getElementById("result").style.display = "block";
-  }
-</script>
-
+  </script>
 </body>
 </html>
